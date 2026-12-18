@@ -91,9 +91,14 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
       margin-bottom: 40px;
+    }
+    @media (max-width: 680px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
     }
     .app-card {
       background: var(--surface);
@@ -275,7 +280,7 @@
       <!-- 3. 老闆!再來一份 -->
       <article class="app-card">
         <div class="app-head">
-          <div class="app-icon-svg" style="background: linear-gradient(135deg, #b45309, #ea580c); color: #fff;">🍜</div>
+          <img class="app-icon" src="./onemoreorder/icon.jpg" alt="老闆!再來一份圖示">
           <div>
             <h2>老闆!再來一份 - 台灣美食單機合成</h2>
             <span class="tag orange">休閒遊戲 • 單機暢玩</span>
@@ -292,7 +297,7 @@
       <!-- 4. 指給店員看 -->
       <article class="app-card">
         <div class="app-head">
-          <div class="app-icon-svg" style="background: linear-gradient(135deg, #1d4ed8, #0ea5e9); color: #fff;">🗺️</div>
+          <img class="app-icon" src="./pointtostaff/icon.png" alt="指給店員看圖示">
           <div>
             <h2>指給店員看 - 6國旅遊離線溝通大字卡</h2>
             <span class="tag blue">旅遊與在地 • 離線大字卡</span>

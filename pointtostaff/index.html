@@ -56,15 +56,12 @@
       gap: 24px;
       margin-bottom: 28px;
     }
-    .hero-icon {
+    .hero img {
       width: 92px;
       height: 92px;
       border-radius: 22px;
-      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 46px;
+      border: 1px solid var(--border);
+      object-fit: cover;
       flex-shrink: 0;
     }
     .hero-body { flex: 1; min-width: 240px; }
@@ -136,7 +133,7 @@
     </nav>
 
     <header class="hero">
-      <div class="hero-icon">🗺️</div>
+      <img src="./icon.png" alt="指給店員看 App 圖示">
       <div class="hero-body">
         <div class="badge">6 國語言・100% 離線可用・超大字體秒懂</div>
         <h1>指給店員看 - 6國旅遊離線溝通大字卡</h1>

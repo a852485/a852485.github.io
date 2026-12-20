@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OmniNAS Player 隱私權政策 / Privacy Policy</title>
+  <title>OmniNAS Player 隱私權政策 / Privacy Policy / 隐私政策 / プライバシーポリシー / 개인정보 처리방침</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -25,10 +25,11 @@
       }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       padding: 32px 16px 56px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.75;
@@ -49,7 +50,7 @@
     }
     h1 {
       margin: 0 0 6px;
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       color: var(--accent);
     }
     .meta {
@@ -58,9 +59,9 @@
       color: var(--muted);
     }
     .lang-nav {
-      margin-top: 12px;
+      margin-top: 14px;
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .lang-nav a {
@@ -68,9 +69,14 @@
       color: var(--accent);
       font-size: 0.9rem;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .lang-nav a:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--accent);
     }
     h2 {
       margin-top: 28px;
@@ -109,15 +115,19 @@
 <body>
   <main class="container">
     <header>
-      <h1>OmniNAS Player 隱私權政策 / Privacy Policy</h1>
-      <p class="meta">最後更新日期 / Last Updated: 2026-12-20</p>
-      <div class="lang-nav">
+      <h1>OmniNAS Player — Privacy Policy</h1>
+      <p class="meta">Last Updated / 最後更新日期：2026-12-21</p>
+      <nav class="lang-nav" aria-label="Language navigation">
         <a href="#zh-hant">繁體中文</a>
         <a href="#english">English</a>
-      </div>
+        <a href="#zh-hans">简体中文</a>
+        <a href="#japanese">日本語</a>
+        <a href="#korean">한국어</a>
+      </nav>
     </header>
 
-    <section id="zh-hant">
+    <!-- 繁體中文 -->
+    <section id="zh-hant" lang="zh-Hant">
       <h2>繁體中文版隱私權政策</h2>
       <p>
         感謝您使用 <strong>OmniNAS Player</strong>（以下簡稱「本應用程式」）。我們高度重視您的個人隱私與資料安全，本政策說明本應用程式如何處理您的資料與系統權限。
@@ -145,7 +155,8 @@
       <h3>3. 系統權限使用說明</h3>
       <ul>
         <li><strong>網路連線權限（INTERNET）</strong>：用於直接連線您所設定的 NAS / SMB 伺服器以瀏覽目錄、串流播放影片/音訊與下載動態 WebP 圖片。</li>
-        <li><strong>Wi-Fi 狀態與多點傳送權限（ACCESS_WIFI_STATE / CHANGE_WIFI_MULTICAST_LOCK）</strong>：僅用於取得手機區網 IP 位址（供本機 SMB 串流代理使用），以及探索同區網內的 Chromecast / Google TV 與 DLNA 電視裝置進行媒體投放。</li>
+        <li><strong>Wi-Fi 狀態與多點傳送權限（ACCESS_WIFI_STATE / CHANGE_WIFI_MULTICAST_LOCK）</strong>：僅用於取得手機區網 IP 位址（供本機 SMB 串流代理與區網伺服器掃描使用），以及探索同區網內的 Chromecast / Google TV 與 DLNA 電視裝置進行媒體投放。</li>
+        <li><strong>前景媒體服務與喚醒鎖定（FOREGROUND_SERVICE / FOREGROUND_SERVICE_MEDIA_PLAYBACK / WAKE_LOCK）</strong>：僅用於純音訊檔案背景播放與鎖屏／通知欄媒體控制。</li>
         <li><strong>相簿寫入權限（WRITE_EXTERNAL_STORAGE，僅限 Android 10 及以下）</strong>：僅在您主動點擊「儲存至相簿」按鈕時，將檢視中的圖片或動態 WebP 儲存至手機相簿。本應用程式不會要求「所有檔案存取權（MANAGE_EXTERNAL_STORAGE）」，亦不會掃描您手機上的私人照片。</li>
       </ul>
 
@@ -163,7 +174,8 @@
 
     <hr class="divider" />
 
-    <section id="english">
+    <!-- English -->
+    <section id="english" lang="en">
       <h2>Privacy Policy (English)</h2>
       <p>
         Thank you for using <strong>OmniNAS Player</strong> ("the App"). Your privacy is important to us. This Privacy Policy explains how the App handles your data and device permissions.
@@ -188,7 +200,8 @@
       <h3>3. Device Permissions Explained</h3>
       <ul>
         <li><strong>Internet (INTERNET)</strong>: Required to connect directly to your configured NAS or SMB servers for browsing files, streaming audio/video, and caching images/animated WebP files.</li>
-        <li><strong>Wi-Fi State &amp; Multicast (ACCESS_WIFI_STATE / CHANGE_WIFI_MULTICAST_LOCK)</strong>: Used solely to determine your device's local LAN IP address (for the built-in local SMB HTTP proxy) and to discover Chromecast / Google TV and DLNA receivers on your local network.</li>
+        <li><strong>Wi-Fi State &amp; Multicast (ACCESS_WIFI_STATE / CHANGE_WIFI_MULTICAST_LOCK)</strong>: Used solely to determine your device's local LAN IP address (for the built-in local SMB HTTP proxy and optional LAN server scanning) and to discover Chromecast / Google TV and DLNA receivers on your local network.</li>
+        <li><strong>Foreground Media Playback &amp; Wake Lock (FOREGROUND_SERVICE / FOREGROUND_SERVICE_MEDIA_PLAYBACK / WAKE_LOCK)</strong>: Used exclusively to support background audio playback and lock-screen/notification media controls.</li>
         <li><strong>Gallery Write Access (WRITE_EXTERNAL_STORAGE, Android 10 and below only)</strong>: Used only when you explicitly tap "Save to Gallery" to save an image or animated WebP to your device's photo gallery. The App does not request broad all-files access (<code>MANAGE_EXTERNAL_STORAGE</code>) and never reads or uploads your personal photos.</li>
       </ul>
 
@@ -200,6 +213,150 @@
       <h3>5. Contact Us</h3>
       <p>
         If you have any questions regarding this Privacy Policy or need support, please contact the developer at:
+        <a href="mailto:a852485@gmail.com">a852485@gmail.com</a>
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 简体中文 -->
+    <section id="zh-hans" lang="zh-Hans">
+      <h2>简体中文版隐私政策</h2>
+      <p>
+        感谢您使用 <strong>OmniNAS Player</strong>（以下简称“本应用”）。我们高度重视您的个人隐私与数据安全，本政策说明本应用如何处理您的数据与系统权限。
+      </p>
+
+      <h3>1. 数据零收集原则</h3>
+      <p>
+        本应用完全以“本地端直连”方式运行，<strong>不会收集、上传、追踪或分享任何个人数据或使用行为</strong>。包括但不限于：
+      </p>
+      <ul>
+        <li>您的 NAS 地址、SMB 服务器 IP 或域名</li>
+        <li>登录账号、密码及会话令牌（SID）</li>
+        <li>远程文件夹结构、文件列表、书签、缩略图或媒体文件内容</li>
+        <li>视频断点续播进度、最近播放记录及个人偏好设置</li>
+      </ul>
+      <p>
+        上述所有数据仅在您的手机与您指定的个人服务器／局域网设备之间传输，绝不会发送至开发者或任何第三方分析、广告服务器。
+      </p>
+
+      <h3>2. 本地加密存储</h3>
+      <p>
+        您保存的多组连接配置与账号密码仅通过 Android 系统级 <strong>Android Keystore</strong> 加密机制（使用 <code>flutter_secure_storage</code>）安全地存储在您的本地设备中。播放记录、文件夹书签与界面偏好仅保存在本地存储空间，您可随时在应用内清除或通过卸载应用彻底删除。
+      </p>
+
+      <h3>3. 系统权限使用说明</h3>
+      <ul>
+        <li><strong>网络连接权限（INTERNET）</strong>：用于直接连接您配置的 NAS / SMB 服务器，浏览目录、流式播放视频/音频及缓存动态 WebP 图片。</li>
+        <li><strong>Wi-Fi 状态与组播权限（ACCESS_WIFI_STATE / CHANGE_WIFI_MULTICAST_LOCK）</strong>：仅用于获取手机局域网 IP 地址（供本地 SMB 流媒体代理及局域网服务器扫描使用），以及发现同一局域网内的 Chromecast / Google TV 与 DLNA 电视设备进行投屏。</li>
+        <li><strong>前台媒体服务与唤醒锁（FOREGROUND_SERVICE / FOREGROUND_SERVICE_MEDIA_PLAYBACK / WAKE_LOCK）</strong>：仅用于纯音频文件后台播放以及锁屏／通知栏媒体控制。</li>
+        <li><strong>相册写入权限（WRITE_EXTERNAL_STORAGE，仅限 Android 10 及以下）</strong>：仅在您主动点击“保存到相册”按钮时，将当前查看的图片或动态 WebP 保存至手机相册。本应用不会申请“所有文件访问权限（MANAGE_EXTERNAL_STORAGE）”，也不会扫描您的私人照片。</li>
+      </ul>
+
+      <h3>4. 第三方免责声明</h3>
+      <div class="notice">
+        本应用为独立开发的第三方多媒体播放器，与 Synology Inc. 无任何官方隶属、授权或合作关系。文中提及的产品或协议名称仅用于说明兼容性。
+      </div>
+
+      <h3>5. 联系我们</h3>
+      <p>
+        如您对本隐私政策有任何疑问、建议或问题反馈，欢迎发送邮件联系开发者：
+        <a href="mailto:a852485@gmail.com">a852485@gmail.com</a>
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 日本語 -->
+    <section id="japanese" lang="ja">
+      <h2>プライバシーポリシー（日本語）</h2>
+      <p>
+        <strong>OmniNAS Player</strong>（以下「本アプリ」）をご利用いただきありがとうございます。本ポリシーでは、本アプリにおけるお客様の情報および端末権限の取り扱いについて説明します。
+      </p>
+
+      <h3>1. データ非収集の原則</h3>
+      <p>
+        本アプリはお客様の端末と設定されたサーバー間で直接通信するクライアントとして動作し、<strong>個人情報や利用状況データの収集・送信・追跡・第三者提供を一切行いません</strong>。以下の情報が外部サーバーへ送信されることはありません：
+      </p>
+      <ul>
+        <li>NAS のホスト名、SMB サーバーの IP アドレス、ポート番号</li>
+        <li>ログイン ID、パスワード、セッショントークン（SID）</li>
+        <li>リモートフォルダ構成、ファイル一覧、ブックマーク、サムネイル、メディアファイル内容</li>
+        <li>再生位置のレジューム履歴、最近の再生履歴、アプリ設定</li>
+      </ul>
+      <p>
+        すべての通信はお客様の端末と指定された個人サーバー／同一 LAN 内の機器との間のみで完結し、開発者や広告・解析サーバーへ送信されることはありません。
+      </p>
+
+      <h3>2. 端末内での暗号化保存</h3>
+      <p>
+        保存された接続プロファイルおよび認証情報は、Android のシステム機能である <strong>Android Keystore</strong>（<code>flutter_secure_storage</code> 経由）により暗号化され、お客様の端末内にのみ保存されます。再生履歴・ブックマーク・設定も端末内のみに保持され、アプリ内からの削除またはアンインストールにより完全に消去できます。
+      </p>
+
+      <h3>3. 使用する権限について</h3>
+      <ul>
+        <li><strong>ネットワーク通信（INTERNET）</strong>：設定した NAS / SMB サーバーへの直接接続、フォルダ閲覧、動画・音声のストリーミング再生およびアニメーション WebP のキャッシュに使用します。</li>
+        <li><strong>Wi-Fi 状態およびマルチキャスト（ACCESS_WIFI_STATE / CHANGE_WIFI_MULTICAST_LOCK）</strong>：ローカル SMB プロキシや LAN 内サーバー検索のための端末 IP 取得、ならびに同一 Wi-Fi 内の Chromecast / Google TV・DLNA 対応テレビ検出のためにのみ使用します。</li>
+        <li><strong>フォアグラウンド再生サービスおよびスリープ制御（FOREGROUND_SERVICE / FOREGROUND_SERVICE_MEDIA_PLAYBACK / WAKE_LOCK）</strong>：音声ファイルのバックグラウンド再生およびロック画面・通知欄のメディア操作にのみ使用します。</li>
+        <li><strong>ギャラリーへの保存（WRITE_EXTERNAL_STORAGE、Android 10 以下のみ）</strong>：お客様が明示的に「ギャラリーに保存」をタップした場合にのみ、表示中の画像またはアニメーション WebP を保存します。全ファイルアクセス権限（<code>MANAGE_EXTERNAL_STORAGE</code>）は要求せず、端末内の写真をスキャンすることもありません。</li>
+      </ul>
+
+      <h3>4. 第三者に関する免責事項</h3>
+      <div class="notice">
+        本アプリは独立して開発されたサードパーティ製マルチメディアプレーヤーであり、Synology Inc. との公式な提携・承認・関連は一切ありません。記載された製品名・プロトコル名は互換性の説明のみを目的としています。
+      </div>
+
+      <h3>5. お問い合わせ</h3>
+      <p>
+        本プライバシーポリシーに関するご質問やサポートのご連絡は、下記メールアドレスまでお問い合わせください：
+        <a href="mailto:a852485@gmail.com">a852485@gmail.com</a>
+      </p>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- 한국어 -->
+    <section id="korean" lang="ko">
+      <h2>개인정보 처리방침 (한국어)</h2>
+      <p>
+        <strong>OmniNAS Player</strong>(이하 "본 앱")를 이용해 주셔서 감사합니다. 본 개인정보 처리방침은 본 앱이 사용자의 데이터와 기기 권한을 어떻게 처리하는지 설명합니다.
+      </p>
+
+      <h3>1. 개인정보 미수집 원칙</h3>
+      <p>
+        본 앱은 사용자의 기기와 직접 설정한 서버 간에만 통신하는 로컬 클라이언트 방식으로 동작하며, <strong>개발자 또는 제3자에게 어떠한 개인정보나 사용 기록도 수집, 전송, 추적 또는 공유하지 않습니다</strong>. 다음 정보는 외부 서버로 절대 전송되지 않습니다:
+      </p>
+      <ul>
+        <li>NAS 호스트 주소, SMB 서버 IP 주소 및 포트 번호</li>
+        <li>계정 아이디, 비밀번호 및 세션 토큰(SID)</li>
+        <li>원격 폴더 구조, 파일 목록, 북마크, 썸네일 및 미디어 파일 내용</li>
+        <li>영상 이어보기 위치, 최근 재생 기록 및 앱 환경설정</li>
+      </ul>
+      <p>
+        모든 데이터는 사용자의 스마트폰과 지정한 개인 서버 또는 동일 로컬 네트워크(LAN) 기기 사이에서만 전송되며, 광고나 분석 서버로 전달되지 않습니다.
+      </p>
+
+      <h3>2. 기기 내 암호화 저장</h3>
+      <p>
+        저장된 연결 프로필과 계정 정보는 Android 시스템 보안 저장소인 <strong>Android Keystore</strong>(<code>flutter_secure_storage</code> 사용)를 통해 암호화되어 사용자 기기 내부에만 저장됩니다. 재생 기록, 폴더 북마크 및 설정 역시 기기 내부에만 보관되며 앱 내 삭제 또는 앱 제거 시 완전히 삭제됩니다.
+      </p>
+
+      <h3>3. 기기 권한 사용 안내</h3>
+      <ul>
+        <li><strong>네트워크 연결(INTERNET)</strong>: 사용자가 설정한 NAS / SMB 서버에 직접 연결하여 파일 탐색, 동영상/오디오 스트리밍 및 애니메이션 WebP 캐싱을 수행하기 위해 사용합니다.</li>
+        <li><strong>Wi-Fi 상태 및 멀티캐스트(ACCESS_WIFI_STATE / CHANGE_WIFI_MULTICAST_LOCK)</strong>: 로컬 SMB 스트리밍 프록시 및 LAN 서버 자동 스캔을 위한 기기 로컬 IP 확인과 동일 Wi-Fi 내 Chromecast / Google TV 및 DLNA TV 탐색에만 사용합니다.</li>
+        <li><strong>포그라운드 미디어 재생 및 화면 유지(FOREGROUND_SERVICE / FOREGROUND_SERVICE_MEDIA_PLAYBACK / WAKE_LOCK)</strong>: 오디오 파일 백그라운드 재생 및 잠금 화면/알림창 미디어 제어를 위해서만 사용합니다.</li>
+        <li><strong>갤러리 저장 권한(WRITE_EXTERNAL_STORAGE, Android 10 이하 전용)</strong>: 사용자가 직접 "갤러리에 저장"을 눌렀을 때만 현재 보고 있는 이미지 또는 애니메이션 WebP를 기기 갤러리에 저장합니다. 본 앱은 모든 파일 접근 권한(<code>MANAGE_EXTERNAL_STORAGE</code>)을 요청하지 않으며 사용자의 개인 사진을 스캔하지 않습니다.</li>
+      </ul>
+
+      <h3>4. 제3자 면책 조항</h3>
+      <div class="notice">
+        본 앱은 독립적으로 개발된 서드파티 멀티미디어 플레이어이며 Synology Inc.와 어떠한 공식 제휴, 후원 또는 협력 관계도 없습니다. 언급된 제품 및 프로토콜 명칭은 호환성 안내 목적으로만 사용됩니다.
+      </div>
+
+      <h3>5. 문의처</h3>
+      <p>
+        본 개인정보 처리방침에 대한 문의나 지원이 필요하시면 아래 개발자 이메일로 연락해 주세요:
         <a href="mailto:a852485@gmail.com">a852485@gmail.com</a>
       </p>
     </section>

@@ -1,100 +1,175 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>停車場挪車大作戰｜一筆畫到底</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>停車場挪車大作戰｜一筆畫到底｜官方介紹頁</title>
+  <meta name="description" content="台灣巷弄違停挪車＋夜市攤車動線整理＋一筆切水果！超過 600 道演算法驗證關卡與無限出題，2.5D 手繪在地雙主題全免費暢玩。">
   <style>
+    :root {
+      --bg: #18100d;
+      --card: #241814;
+      --border: #422c24;
+      --accent: #e04634;
+      --gold: #fbbf24;
+      --text: #fff7f2;
+      --muted: #d6beb4;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #fbf6ee;
+        --card: #ffffff;
+        --border: #eee0cf;
+        --accent: #d63b2b;
+        --gold: #d97706;
+        --text: #2e1a10;
+        --muted: #6f5646;
+      }
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: linear-gradient(180deg, #fcf7ec 0%, #f3e9d8 100%);
-      color: #3e2414;
       margin: 0;
-      padding: 32px 16px;
-      min-height: 100vh;
-      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 900px; margin: 0 auto; padding: 28px 20px 68px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .topbar a:hover { color: var(--accent); }
+    .hero {
+      background: linear-gradient(145deg, rgba(214, 59, 43, 0.18), rgba(251, 191, 36, 0.10));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .hero img {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .hero-body { flex: 1; min-width: 240px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(214, 59, 43, 0.18);
+      color: var(--accent);
+      border: 1px solid rgba(214, 59, 43, 0.4);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 32px); line-height: 1.3; }
+    .subtitle { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--border);
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
     }
     .card {
-      max-width: 680px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 36px 28px;
-      box-shadow: 0 12px 32px rgba(122, 86, 52, 0.14);
-      text-align: center;
-    }
-    .icon {
-      width: 128px;
-      height: 128px;
-      border-radius: 28px;
-      box-shadow: 0 8px 20px rgba(44, 34, 30, 0.25);
-      margin-bottom: 18px;
-    }
-    h1 {
-      color: #c82f22;
-      font-size: 1.85rem;
-      margin: 0 0 8px;
-    }
-    .subtitle {
-      color: #7a6553;
-      font-size: 1.02rem;
-      margin: 0 0 24px;
-      line-height: 1.6;
-    }
-    .features {
-      text-align: left;
-      background: #fbf6ec;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 22px;
-      margin: 0 0 24px;
-      line-height: 1.8;
+      padding: 20px;
     }
-    .features ul {
-      margin: 8px 0 0;
-      padding-left: 20px;
+    .card h2 { margin: 0 0 8px; font-size: 17px; color: var(--accent); }
+    .card p { margin: 6px 0; font-size: 14px; color: var(--muted); }
+    .trust-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 20px 22px;
     }
-    .links a {
-      display: inline-block;
-      margin: 6px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
-      background: #d93b2b;
-      color: #ffffff;
-    }
-    .links a:hover {
-      background: #b52a1d;
-    }
+    .trust-box h2 { margin: 0 0 8px; font-size: 18px; }
+    .trust-box p { margin: 4px 0; font-size: 14.5px; color: var(--muted); }
     footer {
-      margin-top: 24px;
-      font-size: 0.85rem;
-      color: #8c7663;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <img class="icon" src="./icon.jpg" alt="停車場挪車大作戰 APP ICON" />
-    <h1>停車場挪車大作戰｜一筆畫到底</h1>
-    <p class="subtitle">
-      台灣巷弄違停挪車 × 夜市攤車動線整理 × 多汁一筆切水果<br />
-      超過 600 道演算法驗證關卡，通勤紓壓必玩的 2.5D 在地益智遊戲！
-    </p>
-    <section class="features">
-      <strong>遊戲特色：</strong>
-      <ul>
-        <li><strong>停車場挪車大作戰（500+ 關）</strong>：自由切換「台灣巷弄」與「台灣夜市」2.5D 手繪主題，每關皆經最短步數驗證，支援無限動態出題與智慧提示。</li>
-        <li><strong>一筆切到底（100+ 關）</strong>：4 組多汁水果盤面，單指滑切連線搭配果汁刀光與清脆音效。</li>
-        <li><strong>完全免費暢玩</strong>：免登入、支援離線遊玩，全套雙主題造型免費開放。</li>
-      </ul>
+  <div class="container">
+    <nav class="topbar">
+      <a href="../">← 返回 Chingpin 工作室首頁</a>
+      <a href="./privacy.html">隱私權政策</a>
+    </nav>
+
+    <header class="hero">
+      <img src="./icon.jpg" alt="停車場挪車大作戰 App 圖示">
+      <div class="hero-body">
+        <div class="badge">台灣巷弄 × 夜市攤車・一筆切水果・600+ 關卡</div>
+        <h1>停車場挪車大作戰｜一筆畫到底</h1>
+        <p class="subtitle">專為通勤族與邏輯益智玩家打造的台灣在地雙模式解謎遊戲！免註冊、支援離線遊玩，全套 2.5D 手繪場景免費切換。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.goq.tw_alley_unblock.app" target="_blank" rel="noopener">前往 Google Play 商店</a>
+          <a class="btn btn-outline" href="./privacy.html">查看隱私權政策</a>
+          <a class="btn btn-outline" href="mailto:a852485@gmail.com">聯絡開發者</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>🚗 台灣巷弄 × 夜市攤車雙主題</h2>
+        <p>自由切換「台灣巷弄違停脫困」與「台灣夜市攤車動線」，挪開小黃、發財車或珍奶雞排攤車，挑戰 500+ 關與無限隨機出題！</p>
+      </div>
+      <div class="card">
+        <h2>🥭 一筆切到底・多汁水果盤</h2>
+        <p>內建熱帶芒果、酸甜莓果、清爽瓜果與台灣在地果物四大盤面，單指滑切搭配果汁刀光與清脆水滴音效，超過 100 關愈玩愈上癮。</p>
+      </div>
+      <div class="card">
+        <h2>🧠 最短步數驗證・單手離線玩</h2>
+        <p>所有關卡皆通過演算法驗證保證有解，內建完美三星步數挑戰與智慧提示，免登入帳號、進度安全保存於裝置本機。</p>
+      </div>
     </section>
-    <div class="links">
-      <a href="./privacy.html">查看隱私權政策（Privacy Policy）</a>
-    </div>
+
+    <section class="trust-box">
+      <h2>📱 應用程式資訊與聯絡支援</h2>
+      <p><strong>套件名稱</strong>：<code>com.goq.tw_alley_unblock.app</code>｜<strong>支援平台</strong>：Android (Google Play)</p>
+      <p>技術支援與建議回饋：<a href="mailto:a852485@gmail.com" style="color: var(--accent); text-decoration: underline;">a852485@gmail.com</a></p>
+    </section>
+
     <footer>
-      © 2026 GOQ · Package: <code>com.goq.tw_alley_unblock.app</code>
+      © 2026 Chingpin App Studio．<a href="./privacy.html" style="text-decoration: underline;">隱私權政策</a>｜<a href="../" style="text-decoration: underline;">工作室首頁</a>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
